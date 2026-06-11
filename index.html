@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="كوشات نور المقدادية - عرض نماذج أعياد الميلاد المتوفرة داخل مدينة ألعاب نور المقدادية">
+    <title>كوشات نور المقدادية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-wrapper">
+                <img src="logo.jpeg" alt="شعار كوشات نور المقدادية" class="logo">
+            </div>
+            <div class="header-text">
+                <h1 class="site-title">كوشات نور المقدادية</h1>
+                <p class="site-subtitle">نماذج أعياد الميلاد المتوفرة في مدينة ألعاب نور المقدادية</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">معرض الكوشات</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div id="cards-grid" class="cards-grid"></div>
+            <button id="add-birthday-btn" class="add-birthday-btn" style="display:none;">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                إضافة كوشة جديدة
+            </button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>كوشات نور المقدادية &copy; 2026 جميع الحقوق محفوظة</p>
+    </footer>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button class="lightbox-close" aria-label="إغلاق">&times;</button>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <div id="lightbox-info" class="lightbox-info"></div>
+        </div>
+    </div>
+
+    <button id="add-btn" class="add-btn" aria-label="لوحة التحكم">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        <span class="add-btn-text">إدارة</span>
+    </button>
+
+    <div id="pass-modal" class="modal" aria-hidden="true">
+        <div class="modal-overlay"></div>
+        <div class="modal-dialog pass-dialog">
+            <div class="pass-lock-icon">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="var(--primary)"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>
+            </div>
+            <h3 class="pass-title">أدخل كلمة المرور</h3>
+            <p class="pass-subtitle">أدخل الرمز المكوّن من 4 أرقام للدخول</p>
+            <div class="pass-dots" id="pass-dots">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <p id="pass-error" class="pass-error"></p>
+            <div class="keypad" id="keypad">
+                <button class="key" data-key="1">1</button>
+                <button class="key" data-key="2">2</button>
+                <button class="key" data-key="3">3</button>
+                <button class="key" data-key="4">4</button>
+                <button class="key" data-key="5">5</button>
+                <button class="key" data-key="6">6</button>
+                <button class="key" data-key="7">7</button>
+                <button class="key" data-key="8">8</button>
+                <button class="key" data-key="9">9</button>
+                <button class="key key-clear" data-key="clear">مسح</button>
+                <button class="key" data-key="0">0</button>
+                <button class="key key-ok" data-key="ok">دخول</button>
+            </div>
+            <button class="pass-cancel" id="pass-cancel">إلغاء</button>
+        </div>
+    </div>
+
+    <div id="add-modal" class="modal" aria-hidden="true">
+        <div class="modal-overlay"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modal-form-title">إضافة نموذج جديد</h3>
+                <button class="modal-close" aria-label="إغلاق">&times;</button>
+            </div>
+            <form id="add-form" class="modal-form" novalidate>
+                <input type="hidden" id="f-edit-id" value="">
+                <div class="form-group">
+                    <label for="f-title">اسم النموذج</label>
+                    <input type="text" id="f-title" placeholder="مثال: كوشة الأميرة" required>
+                </div>
+                <div class="form-group">
+                    <label for="f-desc">وصف النموذج</label>
+                    <textarea id="f-desc" rows="3" placeholder="وصف تفصيلي للكوشة..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="f-price">السعر بالدينار العراقي</label>
+                    <input type="text" id="f-price" placeholder="مثال: 75,000 د.ع" required>
+                </div>
+                <div class="form-group">
+                    <label for="f-image">صورة الكوشة</label>
+                    <div class="file-upload" id="file-upload">
+                        <svg viewBox="0 0 24 24" width="40" height="40" fill="#b2bec3"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg>
+                        <p>اضغط لاختيار صورة</p>
+                        <input type="file" id="f-image" accept="image/*">
+                    </div>
+                    <img id="f-preview" class="file-preview" alt="معاينة">
+                </div>
+                <button type="submit" class="form-submit" id="form-submit-btn">إضافة النموذج</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
